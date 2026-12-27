@@ -9,6 +9,7 @@ const options = {
   user: process.env.DB_USER,
   password: process.env.DB_PASSWORD || process.env.MYSQLPASSWORD,
   database: process.env.DB_NAME || process.env.MYSQLDATABASE,
+  allowPublicKeyRetrieval: true,
 };
 options.user = options.user || process.env.MYSQLUSER;
 
