@@ -53,7 +53,7 @@ router.post('/login', async (req, res) => {
   if (!email?.trim() || !password)
     return res.status(400).json({ error: 'Fields cannot be empty' });
   try {
-    const [rows] = await db.execute('SELECT * FROM users WHERE email = ?', [email.trim().toLower()]);
+    const [rows] = await db.execute('SELECT * FROM users WHERE email = ?', [email.trim().toLowerCase()]);
     const user = rows[0];
     if (!user || !(await bcrypt.compare(password, user.password_hash)))
       return res.status(401).json({ error: 'Invalid credentials' });
